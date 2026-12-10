@@ -1,4 +1,5 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   ArrowRight,
   Building2,
@@ -81,10 +82,84 @@ const products = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+  const [formStatus, setFormStatus] = useState({ type: "", text: "" });
+  const [isSending, setIsSending] = useState(false);
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
+  };
+
+  const updateForm = (field, value) => {
+    let nextValue = value;
+
+    if (field === "name") {
+      nextValue = value.replace(/[0-9]/g, "").replace(/[^a-zA-ZÀ-ỹ\s]/g, "");
+    }
+
+    if (field === "phone") {
+      nextValue = value.replace(/[^0-9+]/g, "").replace(/(?!^)\+/g, "");
+    }
+
+    setFormData((current) => ({ ...current, [field]: nextValue }));
+  };
+
+  const submitContact = async (event) => {
+    event.preventDefault();
+    setFormStatus({ type: "", text: "" });
+
+    const phoneDigits = formData.phone.replace(/[^0-9]/g, "");
+    if (formData.name.trim().length < 2) {
+      setFormStatus({ type: "error", text: "Vui lòng nhập họ và tên hợp lệ." });
+      return;
+    }
+    if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+      setFormStatus({ type: "error", text: "Số điện thoại phải có từ 9 đến 11 chữ số." });
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setFormStatus({
+        type: "error",
+        text: "Form đã sẵn sàng. Vui lòng cung cấp cấu hình EmailJS để kích hoạt gửi thư.",
+      });
+      return;
+    }
+
+    setIsSending(true);
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name.trim(),
+          phone: formData.phone,
+          reply_to: formData.email,
+          service: formData.service,
+          message: formData.message,
+          to_email: "nhut.nta@gmail.com",
+        },
+        { publicKey },
+      );
+
+      setFormStatus({ type: "success", text: "Đã gửi liên hệ thành công. Thuận Phát sẽ phản hồi sớm." });
+      setFormData({ name: "", phone: "", email: "", service: "", message: "" });
+    } catch (error) {
+      setFormStatus({ type: "error", text: "Không thể gửi liên hệ. Vui lòng thử lại hoặc gọi trực tiếp." });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -327,31 +402,78 @@ function App() {
               </a>
             </div>
           </div>
-          <form
-            className="contact-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              alert("Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm.");
-            }}
-          >
+          <form className="contact-form" onSubmit={submitContact}>
+            <div className="form-row">
+              <label>
+                Họ và tên <span>*</span>
+                <input
+                  required
+                  name="name"
+                  value={formData.name}
+                  onChange={(event) => updateForm("name", event.target.value)}
+                  placeholder="Nguyễn Văn A"
+                  autoComplete="name"
+                />
+              </label>
+              <label>
+                Số điện thoại <span>*</span>
+                <input
+                  required
+                  name="phone"
+                  type="tel"
+                  inputMode="numeric"
+                  value={formData.phone}
+                  onChange={(event) => updateForm("phone", event.target.value)}
+                  placeholder="0909 240 886"
+                  maxLength={12}
+                  autoComplete="tel"
+                />
+              </label>
+            </div>
             <label>
-              Họ và tên
-              <input required placeholder="Nguyễn Văn A" />
+              Email
+              <input
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={(event) => updateForm("email", event.target.value)}
+                placeholder="email@congty.com"
+                autoComplete="email"
+              />
             </label>
             <label>
-              Số điện thoại
-              <input required type="tel" placeholder="090x xxx xxx" />
+              Bạn quan tâm
+              <select
+                name="service"
+                value={formData.service}
+                onChange={(event) => updateForm("service", event.target.value)}
+              >
+                <option value="">Chọn lĩnh vực tư vấn</option>
+                <option value="Thiết bị công nghệ">Thiết bị công nghệ</option>
+                <option value="Camera & giám sát">Camera & giám sát</option>
+                <option value="Mạng & hạ tầng">Mạng & hạ tầng</option>
+                <option value="Website & phần mềm">Website & phần mềm</option>
+                <option value="Giải pháp khác">Giải pháp khác</option>
+              </select>
             </label>
             <label>
-              Nhu cầu cần tư vấn
+              Nhu cầu cần tư vấn <span>*</span>
               <textarea
                 required
+                name="message"
                 rows="4"
+                value={formData.message}
+                onChange={(event) => updateForm("message", event.target.value)}
                 placeholder="Mô tả ngắn gọn nhu cầu của bạn"
               />
             </label>
-            <button type="submit">
-              Gửi yêu cầu <ArrowRight size={18} />
+            {formStatus.text && (
+              <div className={`form-status ${formStatus.type}`} role="status">
+                {formStatus.text}
+              </div>
+            )}
+            <button type="submit" disabled={isSending}>
+              {isSending ? "Đang gửi..." : "Gửi yêu cầu"} <ArrowRight size={18} />
             </button>
           </form>
         </section>
