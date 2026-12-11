@@ -18,6 +18,7 @@ import {
   Printer,
   ShieldCheck,
   ShoppingBag,
+  Sun,
   X,
 } from "lucide-react";
 import "./App.scss";
@@ -32,7 +33,7 @@ const services = [
   },
   {
     icon: Camera,
-    title: "Giám sát & Camera",
+    title: "Camera & Giám sát",
     text: "Giải pháp an ninh trọn gói cho nhà và doanh nghiệp.",
     image:
       "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=85",
@@ -50,6 +51,13 @@ const services = [
     text: "Website chuẩn SEO và phần mềm theo quy trình riêng.",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    icon: Sun,
+    title: "Năng lượng mặt trời",
+    text: "Tư vấn và lắp đặt hệ thống điện mặt trời cho hộ gia đình và doanh nghiệp.",
+    image:
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85",
   },
 ];
 
@@ -267,7 +275,7 @@ function App() {
             <span>Thành lập</span>
           </div>
           <div>
-            <strong>4+</strong>
+            <strong>5+</strong>
             <span>Lĩnh vực chuyên sâu</span>
           </div>
           <div>
@@ -470,9 +478,10 @@ function App() {
               >
                 <option value="">Chọn lĩnh vực tư vấn</option>
                 <option value="Thiết bị công nghệ">Thiết bị công nghệ</option>
-                <option value="Camera & giám sát">Camera & giám sát</option>
+                <option value="Camera & Giám sát">Camera & Giám sát</option>
                 <option value="Mạng & hạ tầng">Mạng & hạ tầng</option>
                 <option value="Website & phần mềm">Website & phần mềm</option>
+                <option value="Năng lượng mặt trời">Năng lượng mặt trời</option>
                 <option value="Giải pháp khác">Giải pháp khác</option>
               </select>
             </label>
