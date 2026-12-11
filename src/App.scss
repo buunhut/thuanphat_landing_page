@@ -106,6 +106,7 @@ button {
   color: #4b5563;
   font-size: 14px;
   font-weight: 700;
+  text-transform: uppercase;
 }
 
 .nav button:hover {
@@ -224,18 +225,22 @@ button {
   bottom: 42px;
   width: 180px;
   height: 150px;
+  padding: 16px;
   background: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
+  text-align: left;
 }
 
 .experience-card strong {
   font-size: 43px;
+  line-height: 1;
 }
 
 .experience-card span {
+  max-width: 78px;
   font-size: 12px;
   line-height: 1.5;
   font-weight: 800;
@@ -313,8 +318,13 @@ button {
   margin: 18px 0 24px;
 }
 
+.about-copy h2 {
+  color: #156b4a;
+  font-weight: 800;
+}
+
 .about-copy > p {
-  color: #6d756b;
+  color: #596258;
   line-height: 1.8;
 }
 
@@ -537,11 +547,52 @@ button {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  color-scheme: light;
 }
 
 .contact-form label {
   font-size: 12px;
   font-weight: 800;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  background-color: #fff;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  appearance: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #b2b7af;
+  opacity: 0.55;
+  font-weight: 400;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  background: #fff;
+}
+
+.contact-form button {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.contact-form button:hover:not(:disabled) {
+  background: #0f573d;
 }
 
 .contact-form input,
@@ -801,8 +852,56 @@ footer > button {
     grid-template-columns: 1fr;
   }
 
+  .contact-section {
+    padding: 48px 16px;
+  }
+
+  .contact-copy h2 {
+    font-size: 34px;
+  }
+
+  .contact-details {
+    gap: 16px;
+  }
+
+  .contact-details strong {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+
+  .contact-form textarea {
+    min-height: 150px;
+  }
+
+  .contact-form button {
+    min-height: 56px;
+  }
+
   footer {
-    flex-direction: column;
-    gap: 20px;
+    min-height: 190px;
+    height: auto;
+    padding: 32px 20px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  footer .footer-brand {
+    justify-content: center;
+  }
+
+  footer p {
+    display: block;
+    max-width: 300px;
+    margin: 0;
   }
 }

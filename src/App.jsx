@@ -20,7 +20,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import "./App.css";
+import "./App.scss";
 
 const services = [
   {
@@ -121,7 +121,10 @@ function App() {
       return;
     }
     if (phoneDigits.length < 9 || phoneDigits.length > 11) {
-      setFormStatus({ type: "error", text: "Số điện thoại phải có từ 9 đến 11 chữ số." });
+      setFormStatus({
+        type: "error",
+        text: "Số điện thoại phải có từ 9 đến 11 chữ số.",
+      });
       return;
     }
 
@@ -153,10 +156,16 @@ function App() {
         { publicKey },
       );
 
-      setFormStatus({ type: "success", text: "Đã gửi liên hệ thành công. Thuận Phát sẽ phản hồi sớm." });
+      setFormStatus({
+        type: "success",
+        text: "Đã gửi liên hệ thành công. Thuận Phát sẽ phản hồi sớm.",
+      });
       setFormData({ name: "", phone: "", email: "", service: "", message: "" });
     } catch (error) {
-      setFormStatus({ type: "error", text: "Không thể gửi liên hệ. Vui lòng thử lại hoặc gọi trực tiếp." });
+      setFormStatus({
+        type: "error",
+        text: "Không thể gửi liên hệ. Vui lòng thử lại hoặc gọi trực tiếp.",
+      });
     } finally {
       setIsSending(false);
     }
@@ -473,7 +482,8 @@ function App() {
               </div>
             )}
             <button type="submit" disabled={isSending}>
-              {isSending ? "Đang gửi..." : "Gửi yêu cầu"} <ArrowRight size={18} />
+              {isSending ? "Đang gửi..." : "Gửi yêu cầu"}{" "}
+              <ArrowRight size={18} />
             </button>
           </form>
         </section>
