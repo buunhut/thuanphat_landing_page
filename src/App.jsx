@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import {
   ArrowRight,
@@ -91,6 +91,7 @@ function App() {
   });
   const [formStatus, setFormStatus] = useState({ type: "", text: "" });
   const [isSending, setIsSending] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -171,6 +172,16 @@ function App() {
     }
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 200);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className="site-shell">
       <header className="header">
@@ -198,10 +209,10 @@ function App() {
         </button>
         <button
           className="menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Mở menu"
+          onClick={() => setMenuOpen((current) => !current)}
+          aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
         >
-          {menuOpen ? <X /> : <Menu />}
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </header>
 
@@ -500,8 +511,15 @@ function App() {
           </span>
         </div>
         <p>© 2014–2026 Thuận Phát Technology Trading Co., Ltd.</p>
-        <button onClick={() => scrollTo("top")}>Lên đầu trang ↑</button>
       </footer>
+
+      <button
+        className={showBackToTop ? "back-to-top visible" : "back-to-top"}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Lên đầu trang"
+      >
+        <ArrowRight size={20} />
+      </button>
     </div>
   );
 }

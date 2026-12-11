@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap");
+
 #root {
   width: 100%;
   max-width: none;
@@ -180,7 +181,7 @@ button {
   color: var(--green);
 }
 
-.hero-content > p {
+.hero-content>p {
   max-width: 560px;
   color: #667064;
   line-height: 1.75;
@@ -213,7 +214,7 @@ button {
   min-height: 610px;
 }
 
-.hero-visual > img {
+.hero-visual>img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -255,7 +256,7 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-.trust-strip > div {
+.trust-strip>div {
   height: 58px;
   display: flex;
   align-items: center;
@@ -264,7 +265,7 @@ button {
   border-right: 1px solid var(--line);
 }
 
-.trust-strip > div:last-child {
+.trust-strip>div:last-child {
   border: 0;
 }
 
@@ -289,7 +290,7 @@ button {
   position: relative;
 }
 
-.about-image > img {
+.about-image>img {
   width: 100%;
   height: 470px;
   object-fit: cover;
@@ -323,7 +324,7 @@ button {
   font-weight: 800;
 }
 
-.about-copy > p {
+.about-copy>p {
   color: #596258;
   line-height: 1.8;
 }
@@ -335,7 +336,7 @@ button {
   margin-top: 28px;
 }
 
-.feature-list > div {
+.feature-list>div {
   display: flex;
   gap: 12px;
   border-top: 1px solid var(--line);
@@ -374,14 +375,18 @@ button {
 }
 
 .section-tag.light {
-  color: var(--lime);
+  color: #087a52;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 1;
 }
 
 .section-heading h2 {
   margin-bottom: 0;
 }
 
-.section-heading > p {
+.section-heading>p {
   width: 35%;
   color: #c7d3cd;
   line-height: 1.7;
@@ -399,14 +404,14 @@ button {
   overflow: hidden;
 }
 
-.service-card > img {
+.service-card>img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: 0.5s;
 }
 
-.service-card:hover > img {
+.service-card:hover>img {
   transform: scale(1.05);
 }
 
@@ -468,7 +473,7 @@ button {
   object-fit: cover;
 }
 
-.product-card > div {
+.product-card>div {
   height: 64px;
   display: flex;
   align-items: center;
@@ -500,7 +505,7 @@ button {
   color: var(--ink);
 }
 
-.contact-copy > p {
+.contact-copy>p {
   color: #697167;
   line-height: 1.7;
 }
@@ -520,7 +525,7 @@ button {
   gap: 14px;
 }
 
-.contact-details a > svg {
+.contact-details a>svg {
   width: 38px;
   height: 38px;
   padding: 9px;
@@ -673,10 +678,44 @@ footer p {
   font-size: 12px;
 }
 
-footer > button {
+footer>button {
   border: 0;
   background: none;
   color: #fff;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: 0.25s ease;
+}
+
+.back-to-top svg {
+  transform: rotate(-90deg);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #0f573d;
 }
 
 @media (max-width: 900px) {
@@ -733,7 +772,7 @@ footer > button {
     padding: 20px;
   }
 
-  .trust-strip > div {
+  .trust-strip>div {
     border: 0;
   }
 
@@ -752,7 +791,7 @@ footer > button {
     align-items: start;
   }
 
-  .section-heading > p {
+  .section-heading>p {
     display: none;
   }
 
@@ -790,8 +829,45 @@ footer > button {
 }
 
 @media (max-width: 560px) {
+  .header {
+    height: 76px;
+    padding: 0 16px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
   .brand strong {
-    font-size: 13px;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+  }
+
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 2.6px;
+  }
+
+  .menu-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #52565f;
+    color: #fff;
+    display: grid;
+    place-items: center;
+  }
+
+  .menu-button svg {
+    width: 21px;
+    height: 21px;
   }
 
   .hero-content h1 {
@@ -815,7 +891,7 @@ footer > button {
     font-size: 20px;
   }
 
-  .about-image > img {
+  .about-image>img {
     height: 330px;
   }
 
@@ -888,9 +964,14 @@ footer > button {
   }
 
   footer {
+    margin-top: 32px;
     min-height: 190px;
     height: auto;
     padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
     justify-content: center;
     text-align: center;
   }
@@ -900,8 +981,13 @@ footer > button {
   }
 
   footer p {
+    order: 2;
     display: block;
-    max-width: 300px;
-    margin: 0;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 10.5px;
+    line-height: 1.6;
+    text-align: center;
   }
 }
